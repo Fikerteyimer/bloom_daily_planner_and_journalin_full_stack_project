@@ -1,6 +1,7 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
+import { createRequire } from "node:module";
 import { config } from "./config.js";
 import { HttpError } from "./lib.js";
 import { account } from "./routes/account.js";
@@ -8,6 +9,9 @@ import { taskRoutes } from "./routes/tasks.js";
 import { journal } from "./routes/journal.js";
 
 export const app = express();
+const require = createRequire(import.meta.url);
+
+const helmet = require("helmet") as () => import("express").RequestHandler;
 
 // The Next.js server proxies /api to us, so trust that one local hop.
 app.set("trust proxy", "loopback");
