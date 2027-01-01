@@ -1,6 +1,5 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import cookieParser from "cookie-parser";
-import helmet from "helmet";
 import { createRequire } from "node:module";
 import { config } from "./config.js";
 import { HttpError } from "./lib.js";
