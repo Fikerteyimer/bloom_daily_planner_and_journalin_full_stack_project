@@ -1,6 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import cookieParser from "cookie-parser";
-import { default as helmet } from "helmet";
+import helmet from "helmet";
 import { config } from "./config.js";
 import { HttpError } from "./lib.js";
 import { account } from "./routes/account.js";
